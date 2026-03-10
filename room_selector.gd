@@ -2,7 +2,7 @@ extends Node3D
 
 @onready var left_vbox = $UI/LeftMenu/ScrollContainer/VBoxContainer
 @onready var right_vbox = $UI/RightMenu/ScrollContainer/VBoxContainer
-@onready var building_model = $building_map # Ensure this name matches your GLB node
+@onready var building_model = $building_map
 
 var rooms = ["Ulaz", "Glavni hol", "Soba 101", "Kancelarija", "Soba 102", "Biblioteka", "Toalet", "Ostava"]
 
@@ -15,7 +15,7 @@ var selected_right = ""
 
 var color_purple = Color(0.6, 0.2, 0.8, 0.8) 
 var color_orange = Color(1.0, 0.5, 0.0, 0.8)
-var color_transparent = Color(1.0, 1.0, 1.0, 0.0) # 100% transparent
+var color_transparent = Color(1.0, 1.0, 1.0, 0.0)
 
 func _ready():
     for room in rooms:
@@ -28,7 +28,7 @@ func _ready():
 
         var btn_l = Button.new()
         btn_l.text = room
-        btn_l.custom_minimum_size = Vector2(0, 40) # Make buttons taller for easy clicking
+        btn_l.custom_minimum_size = Vector2(0, 40)
         btn_l.pressed.connect(_on_left_button_pressed.bind(room))
         left_vbox.add_child(btn_l)
         left_buttons[room] = btn_l
